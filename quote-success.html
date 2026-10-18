@@ -19,28 +19,12 @@
 </script>
 
 <!--
-  META (FACEBOOK) PIXEL — Lead event, not active yet.
-  Once you've added the base Pixel snippet to quote.html (see the
-  comment block in that file's <head>), uncomment this and replace
-  YOUR_PIXEL_ID. This fires when someone actually reaches this page,
-  i.e. successfully submitted the landing-page quote form — the
-  conversion event Facebook ad optimization should be aimed at.
-
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', 'YOUR_PIXEL_ID');
-fbq('track', 'Lead');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=YOUR_PIXEL_ID&ev=Lead&noscript=1"
-/></noscript>
+  META (FACEBOOK) PIXEL — Lead event, live, not loaded from this file.
+  The real pixel (id 1768485990871337, Netlify Snippet "Meta Pixel") fires
+  'Lead' automatically on any path ending "success", which this page's URL
+  (/quote-success) matches — no per-page code needed. See Netlify's Snippet
+  Injection settings for the source. (Earlier placeholder with a fake
+  YOUR_PIXEL_ID removed — it no longer reflects how tracking works here.)
 -->
 </head>
 <body>

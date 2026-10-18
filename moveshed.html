@@ -68,28 +68,15 @@
 </script>
 
 <!--
-  META (FACEBOOK) PIXEL — not active yet.
-  1. Create a Pixel at business.facebook.com/events_manager (free).
-  2. Copy your Pixel ID.
-  3. Uncomment the block below and replace both YOUR_PIXEL_ID placeholders.
-  A matching commented block on moveshed-success.html fires a Lead event
-  once someone completes the quiz and submits the form.
-
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', 'YOUR_PIXEL_ID');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=YOUR_PIXEL_ID&ev=PageView&noscript=1"
-/></noscript>
+  META (FACEBOOK) PIXEL — live, not loaded from this file.
+  The real pixel (id 1768485990871337) is injected site-wide via a
+  Netlify Snippet ("Meta Pixel", site f1373937-ebcb-4af2-90ba-5e698aff20fb),
+  not from this HTML — that's why there's no <script> block here. It fires
+  PageView on every page, Lead on any path ending "success", and Contact on
+  tel:/sms: taps. See Netlify's Snippet Injection settings for the source,
+  not this file. (An earlier placeholder with a fake YOUR_PIXEL_ID used to
+  live here before the real one was installed — removed since it no longer
+  reflects how tracking actually works on this site.)
 -->
 </head>
 <body>
