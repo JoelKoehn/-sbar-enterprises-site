@@ -1,6 +1,13 @@
 [build]
   publish = "."
 
+# The live "emails" function has no source file here: Netlify's Email Integration
+# plugin (@netlify/plugin-emails, installed in the Netlify UI) generates it during a
+# build. Deploy with `netlify deploy --build` so the plugin runs and the function
+# is not dropped.
+[functions.emails]
+  included_files = ["./emails/**"]
+
 [[headers]]
   for = "/*"
   [headers.values]
