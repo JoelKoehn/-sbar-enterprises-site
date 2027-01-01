@@ -150,4 +150,28 @@
       }, { threshold: 0.2 }).observe(quoteSection);
     }
   }
+  // ---- Phone taps -> KSS Growth Portal ----
+  // Counts taps on the phone number so calls can be compared with form and
+  // Messenger leads. Sends only the page address and where the visitor came
+  // from (campaign tags), never the number dialed or anything about the person.
+  // Uses sendBeacon so it never delays the call, and can never break the page.
+  (function () {
+    var ENDPOINT = "https://growthportal.koehnsocialstrategies.com/api/call-tap?org=02dfb993-38d0-4495-949b-a44b550c0aa3";
+    var KEYS = ["utm_source", "utm_campaign", "utm_content", "fbclid"];
+    try {
+      var q = new URLSearchParams(location.search);
+      KEYS.forEach(function (k) { if (q.get(k)) sessionStorage.setItem("kss_" + k, q.get(k)); });
+    } catch (e) { /* storage blocked: fine */ }
+    document.addEventListener("click", function (ev) {
+      try {
+        var a = ev.target && ev.target.closest ? ev.target.closest('a[href^="tel:"]') : null;
+        if (!a || !navigator.sendBeacon) return;
+        var body = { page: location.href };
+        KEYS.forEach(function (k) { var v = sessionStorage.getItem("kss_" + k); if (v) body[k] = v; });
+        navigator.sendBeacon(ENDPOINT, new Blob([JSON.stringify(body)], { type: "text/plain" }));
+        if (typeof gtag === "function") gtag("event", "phone_tap");
+      } catch (e) { /* never block the call */ }
+    }, true);
+  })();
+
 })();
